@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">w
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新月，玫瑰，和时间 - 奥斯曼帝国冒险</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', 'SimSun', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; padding: 20px; color: #333;
+        }
+        .game-container {
+            max-width: 900px; margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #c94b4b 0%, #4b134f 100%);
+            color: white; padding: 30px; text-align: center;
+            border-bottom: 5px solid #ffd700;
+        }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
+        .header p { font-size: 1.1em; opacity: 0.9; }
+        .stats-panel {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px; padding: 20px; background: #f8f9fa; border-bottom: 2px solid #ddd;
+        }
+        .stat-item {
+            background: white; padding: 12px; border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); text-align: center;
+        }
+        .stat-label { font-size: 0.9em; color: #666; margin-bottom: 5px; }
+        .stat-value { font-size: 1.4em; font-weight: bold; color: #c94b4b; }
+        .content { padding: 30px; }
+        .story-text {
+            font-size: 1.1em; line-height: 1.8; margin-bottom: 25px;
+            text-align: justify; color: #2c3e50;
+        }
+        .choices { display: flex; flex-direction: column; gap: 15px; margin-top: 25px; }
+        .choice-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; border: none; padding: 18px 25px; font-size: 1.1em;
+            border-radius: 12px; cursor: pointer; transition: all 0.3s;
+            text-align: left; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .choice-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        .shop-item {
+            background: #fff; border: 2px solid #ddd; border-radius: 10px;
+            padding: 15px; margin-bottom: 15px;
+        }
+        .shop-item h3 { color: #c94b4b; margin-bottom: 8px; }
+        .shop-item p { font-size: 0.95em; color: #666; margin: 5px 0; line-height: 1.6; }
+        .shop-item button {
+            background: #28a745; color: white; border: none; padding: 10px 20px;
+            border-radius: 8px; cursor: pointer; margin-top: 10px; transition: all 0.3s;
+        }
+        .shop-item button:hover { background: #218838; transform: scale(1.05); }
+        .shop-item button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+        .inventory {
+            background: #f8f9fa; border-radius: 10px; padding: 15px; margin-top: 20px;
+        }
+        .inventory h3 { color: #4b134f; margin-bottom: 10px; }
+        .inventory-list { display: flex; flex-wrap: wrap; gap: 10px; }
+        .inventory-item {
+            background: white; padding: 8px 15px; border-radius: 8px;
+            font-size: 0.9em; border: 1px solid #ddd;
+        }
+        .ending {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            color: white; padding: 40px; text-align: center;
+            border-radius: 15px; margin: 20px 0;
+        }
+        .ending h2 {
+            font-size: 2.5em; margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .ending p { font-size: 1.2em; line-height: 1.8; margin-bottom: 15px; }
+        .restart-btn {
+            background: white; color: #19547b; border: none;
+            padding: 15px 40px; font-size: 1.2em; border-radius: 12px;
+            cursor: pointer; margin-top: 20px; font-weight: bold; transition: all 0.3s;
+        }
+        .restart-btn:hover { transform: scale(1.1); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .content { animation: fadeIn 0.5s ease-out; }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🌙 新月，玫瑰，和时间 🌹</h1>
+            <p>15世纪奥斯曼帝国的女性冒险</p>
+        </div>
+        <div class="stats-panel" id="statsPanel">
+            <div class="stat-item"><div class="stat-label">年龄</div><div class="stat-value" id="ageDisplay">10</div></div>
+            <div class="stat-item"><div class="stat-label">智力</div><div class="stat-value" id="intelligenceDisplay">50</div></div>
+            <div class="stat-item"><div class="stat-label">理智</div><div class="stat-value" id="rationalityDisplay">50</div></div>
+            <div class="stat-item"><div class="stat-label">体质</div><div class="stat-value" id="constitutionDisplay">50</div></div>
+            <div class="stat-item"><div class="stat-label">魅力</div><div class="stat-value" id="charmDisplay">50</div></div>
+            <div class="stat-item"><div class="stat-label">铜币</div><div class="stat-value" id="moneyDisplay">100</div></div>
+        </div>
+        <div class="content" id="gameContent"></div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
